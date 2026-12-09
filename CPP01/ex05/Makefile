@@ -1,0 +1,31 @@
+NAME		= harl
+CXX			= c++
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
+SRCS		= main.cpp Harl.cpp 
+HDRS		= Harl.hpp
+OBJS		= $(SRCS:.cpp=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.cpp $(HDRS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+test: $(NAME)
+	./harl DEBUG
+	./harl INFO
+	./harl WARNING
+	./harl ERROR
+	./harl SOMETHING ELSE
+
+clean:
+	rm -f $(OBJS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re test
