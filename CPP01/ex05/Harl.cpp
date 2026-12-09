@@ -1,4 +1,8 @@
 #include "Harl.hpp"
+#include <iostream>
+#include <string>
+
+const std::string Harl::levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
 
 Harl::Harl()
 {}
@@ -13,8 +17,8 @@ void Harl::debug( void )
 void Harl::info( void )
 {
 	std::cout << "I cannot believe adding extra bacon costs more money. You"
-			<< "didn’t put enough bacon in my burger! If you did, I wouldn’t"
-			<< "be asking for more!"
+			<< " didn’t put enough bacon in my burger! If you did, I wouldn’t"
+			<< " be asking for more!"
 			<< std::endl;
 }
 
@@ -31,8 +35,6 @@ void Harl::error( void )
 	std::cout << "This is unacceptable! I want to speak to the manager now."
 				<< std::endl;
 }
-
-std::string		levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
 
 void Harl::complain(std::string level)
 {
