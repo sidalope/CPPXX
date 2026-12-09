@@ -12,12 +12,13 @@ $(NAME): $(OBJS)
 %.o: %.cpp $(HDRS)
 	c++ $(CXXFLAGS) -c $< -o $@
 
-test:
+test: $(NAME)
 	valgrind ./tourney > valgrind_out.txt
 	valgrind ./tourney > valgrind_out.txt 2>&1
 
 clean:
 	rm -f $(OBJS)
+	rm -f valgrind_out.txt
 
 fclean: clean
 	rm -f $(NAME)
