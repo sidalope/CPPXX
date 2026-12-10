@@ -25,7 +25,6 @@ public:
 	~Fixed();
 	Fixed(const Fixed &fixed);
 	Fixed	&operator=(const Fixed &fixed);
-	// void	operator<<(std::ostream &ostr);
 	int		getRawBits(void) const;
 	void	setRawBits(int const raw);
 	float	toFloat(void) const;

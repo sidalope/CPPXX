@@ -1,6 +1,6 @@
 #include "Fixed.hpp"
 #include <iostream>
-#include <bitset>
+#include<cmath>
 
 Fixed::Fixed()
 	: value(0)
@@ -17,7 +17,7 @@ Fixed::Fixed(const int &num)
 Fixed::Fixed(const float &num)
 {
 	std::cout << "Float constructor called" << std::endl;
-	value = num * 256;
+	value = roundf(num * pow(2, fractional_bits));
 }
 
 Fixed::~Fixed()
@@ -52,12 +52,12 @@ void	Fixed::setRawBits(int const raw)
 
 float	Fixed::toFloat(void) const
 {
-	return (((float) value) / 256);
+	return (((float) value) / pow(2, fractional_bits));
 }
 
 int		Fixed::toInt(void) const
 {
-	return (value / 256);
+	return (value >> fractional_bits);
 }
 
 std::ostream	&operator<<(std::ostream &ostr, const Fixed &fixed)
