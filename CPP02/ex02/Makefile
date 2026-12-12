@@ -1,9 +1,10 @@
 NAME		= fixed
 CXX			= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -MMD -MP
 SRCS		= main.cpp Fixed.cpp
-HDRS		= Fixed.hpp
+
 OBJS		= $(SRCS:.cpp=.o)
+DEPS		= $(OBJS:.o=.d)
 
 all: $(NAME)
 
@@ -20,5 +21,7 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+-include $(DEPS)
 
 .PHONY: all clean fclean re test
