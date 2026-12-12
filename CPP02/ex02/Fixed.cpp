@@ -11,7 +11,7 @@ Fixed::Fixed()
 Fixed::Fixed(const int &num)
 {
 	std::cout << "Int constructor called" << std::endl;
-	value = num << fractional_bits;
+	value = num * (1 << fractional_bits);
 }
 
 Fixed::~Fixed()
@@ -22,7 +22,7 @@ Fixed::~Fixed()
 Fixed::Fixed(const float &num)
 {
 	std::cout << "Float constructor called" << std::endl;
-	value = roundf(num * pow(2, fractional_bits));
+	value = roundf(num * (1 << fractional_bits));
 }
 
 Fixed::Fixed(const Fixed &f)
@@ -96,13 +96,19 @@ Fixed	Fixed::operator-(const Fixed &operand) const
 
 Fixed	Fixed::operator*(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->toFloat() * operand.toFloat());
+	long tmp = this->value * operand.value;
+	tmp = tmp / (1 << fractional_bits);
+	Fixed ret = Fixed();
+	ret.value = tmp;
 	return ret;
 }
 
 Fixed	Fixed::operator/(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->toFloat() / operand.toFloat());
+	long tmp = this->value / operand.value;
+	tmp = tmp * (1 << fractional_bits);
+	Fixed ret = Fixed();
+	ret.value = tmp;
 	return ret;
 }
 
@@ -146,7 +152,7 @@ void	Fixed::setRawBits(int const raw)
 
 float	Fixed::toFloat(void) const
 {
-	return (((float) value) / pow(2, fractional_bits));
+	return (((float) value) / (1 << fractional_bits));
 }
 
 int		Fixed::toInt(void) const
