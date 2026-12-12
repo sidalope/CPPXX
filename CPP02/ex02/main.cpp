@@ -17,11 +17,16 @@ int main(void)
 	a.setRawBits(3456);
 	std::cout << "(a != b) " << "a:" << a << " b:" << b << std::endl << (a != b) << std::endl << std::endl;
 	
+	std::cout << "(a + b) " << a+b << std::endl << std::endl;
+	std::cout << "(a - b) " << a-b << std::endl << std::endl;
+	std::cout << "(a * b) " << a*b << std::endl << std::endl;
+	std::cout << "(a / b) " << a/b << std::endl << std::endl;
 	// std::cout << b / 0 << std::endl;
 	
 	a.setRawBits(0);
 	std::cout << "a: " << a << std::endl;
 	std::cout << "++a: " << ++a << std::endl;
+	std::cout << "a: " << a << std::endl;
 	std::cout << "a++: " << a++ << std::endl;
 	std::cout << "a: " << a << std::endl;
 	std::cout << "b: " << b << std::endl;

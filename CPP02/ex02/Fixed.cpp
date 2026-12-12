@@ -28,79 +28,83 @@ Fixed::Fixed(const float &num)
 Fixed::Fixed(const Fixed &f)
 {
 	std::cout << "Copy constructor called" << std::endl;
-	this->value = f.getRawBits();
+	this->value = f.value;
 }
 
 Fixed	&Fixed::operator=(const Fixed &operand)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
-	this->value = operand.getRawBits();
+	this->value = operand.value;
 	return *this;
 }
 
 bool	Fixed::operator>(const Fixed &operand) const
 {
-	if (this->value > operand.getRawBits())
+	if (this->value > operand.value)
 		return (true);
 	return false;
 }
 
 bool	Fixed::operator<(const Fixed &operand) const
 {
-	if (this->value < operand.getRawBits())
+	if (this->value < operand.value)
 		return (true);
 	return false;
 }
 
 bool	Fixed::operator>=(const Fixed &operand) const
 {
-	if (this->value >= operand.getRawBits())
+	if (this->value >= operand.value)
 		return (true);
 	return false;
 }
 
 bool	Fixed::operator<=(const Fixed &operand) const
 {
-	if (this->value <= operand.getRawBits())
+	if (this->value <= operand.value)
 		return (true);
 	return false;
 }
 
 bool	Fixed::operator==(const Fixed &operand) const
 {
-	if (this->value == operand.getRawBits())
+	if (this->value == operand.value)
 		return (true);
 	return false;
 }
 
 bool	Fixed::operator!=(const Fixed &operand) const
 {
-	if (this->value != operand.getRawBits())
+	if (this->value != operand.value)
 		return (true);
 	return false;
 }
 
 Fixed	Fixed::operator+(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->value + operand.getRawBits());
+	Fixed ret = Fixed();
+	ret.value = this->value + operand.value;
 	return ret;
 }
 
 Fixed	Fixed::operator-(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->value - operand.getRawBits());
+	Fixed ret = Fixed();
+	ret.value = this->value - operand.value;
 	return ret;
 }
 
 Fixed	Fixed::operator*(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->value * operand.getRawBits());
+	Fixed ret = Fixed();
+	ret.value = this->value * operand.value;
 	return ret;
 }
 
 Fixed	Fixed::operator/(const Fixed &operand) const
 {
-	Fixed ret = Fixed(this->value / operand.getRawBits());
+	Fixed ret = Fixed();
+	ret.value = this->value / operand.value;
 	return ret;
 }
 
@@ -154,27 +158,27 @@ int		Fixed::toInt(void) const
 
 Fixed	&Fixed::min(Fixed &a, Fixed &b)
 {
-	if (a.getRawBits() < b.getRawBits())
+	if (a.value < b.value)
 		return a;
 	return b;
 }
 
 const Fixed	&Fixed::min(const Fixed &a, const Fixed &b)
 {
-	if (a.getRawBits() < b.getRawBits())
+	if (a.value < b.value)
 		return a;
 	return b;
 }
 
 Fixed	&Fixed::max(Fixed &a, Fixed &b)
 {
-	if (a.getRawBits() > b.getRawBits())
+	if (a.value > b.value)
 		return a;
 	return b;
 }
 const Fixed	&Fixed::max(const Fixed &a, const Fixed &b)
 {
-	if (a.getRawBits() > b.getRawBits())
+	if (a.value > b.value)
 		return a;
 	return b;
 }
