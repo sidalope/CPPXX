@@ -36,6 +36,29 @@ ScavTrap	&ScavTrap::operator=(const ScavTrap &st)
 	return *this;
 }
 
+void	ScavTrap::attack(const std::string &target)
+{
+	if (!this->getHp())
+	{
+		std::cout << "Scavtrap " << this->getName() << " is dead and cannot attack."
+					<< std::endl;
+		return ;
+	}
+	if (!this->getEnergyP())
+	{
+		std::cout << "Scavtrap " << this->getName()
+					<< " has no energy and cannot attack." << std::endl;
+		return ;
+	}
+	else
+	{
+		this->useEnergy();
+		std::cout << "Scavtrap " << this->getName() << " attacked " << target
+			<< " causing " << this->getAttackDamage() << " points of damage."
+			<< std::endl;
+	}
+}
+
 void	ScavTrap::guardGate()
 {
 	std::cout << "ScavTrap is now in gate keeper mode." << std::endl;

@@ -13,9 +13,14 @@ public:
 
 	ClapTrap &operator=(const ClapTrap &ct);
 
-	void	attack(const std::string& target);
-	void	takeDamage(unsigned int amount);
-	void	beRepaired(unsigned int amount);
+	void			attack(const std::string& target);
+	void			takeDamage(unsigned int amount);
+	void			beRepaired(unsigned int amount);
+	std::string		getName();
+	unsigned int	getHp();
+	unsigned int	getEnergyP();
+	unsigned int	getAttackDamage();
+	int				useEnergy();
 protected:
 	ClapTrap(const std::string &name, unsigned int hp,
 		unsigned int ep, unsigned int damage);

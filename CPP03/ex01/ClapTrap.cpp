@@ -53,21 +53,22 @@ void	ClapTrap::attack(const std::string &target)
 {
 	if (!this->hit_points)
 	{
-		std::cout << this->name << " is dead and cannot attack."<< std::endl;
+		std::cout << "Claptrap " << this->name << " is dead and cannot attack."
+					<< std::endl;
 		return ;
 	}
 	if (!this->energy_points)
 	{
-		std::cout << this->name << " has no energy and cannot attack."
-					<< std::endl;
+		std::cout << "Claptrap " << this->name
+					<< " has no energy and cannot attack." << std::endl;
 		return ;
 	}
 	else
 	{
 		this->energy_points -= 1;
-	std::cout << this->name << " attacked " << target
-		<< " causing " << this->attack_damage << " points of damage."
-		<< std::endl;
+		std::cout << "Claptrap " << this->name << " attacked " << target
+			<< " causing " << this->attack_damage << " points of damage."
+			<< std::endl;
 	}
 }
 
@@ -110,4 +111,34 @@ void	ClapTrap::beRepaired(unsigned int amount)
 					<< " HP." << std::endl;
 		this->hit_points += amount;
 	}
+}
+
+std::string		ClapTrap::getName()
+{
+	return this->name;
+}
+
+unsigned int	ClapTrap::getHp()
+{
+	return this->hit_points;
+}
+
+unsigned int	ClapTrap::getEnergyP()
+{
+	return this->energy_points;
+}
+
+unsigned int	ClapTrap::getAttackDamage()
+{
+	return this->attack_damage;
+}
+
+int	ClapTrap::useEnergy()
+{
+	if (this->energy_points)
+	{
+		this->energy_points--;
+		return 1;
+	}
+	return 0;
 }

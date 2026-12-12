@@ -14,6 +14,7 @@ public:
 
 	ScavTrap &operator=(const ScavTrap &st);
 	
+	void	attack(const std::string& target);
 	void	guardGate();
 };
 
