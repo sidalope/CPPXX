@@ -34,9 +34,9 @@ ClapTrap	&ClapTrap::operator=(const ClapTrap &ct)
 	if (this == &ct)
 		return *this;
 	this->name = (ct.name);
-	this->hit_points = 10;
-	this->energy_points = 10;
-	this->attack_damage = 0;
+	this->hit_points = ct.hit_points;
+	this->energy_points = ct.energy_points;
+	this->attack_damage = ct.attack_damage;
 	return *this;
 }
 
