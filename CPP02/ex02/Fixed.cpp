@@ -105,8 +105,8 @@ Fixed	Fixed::operator*(const Fixed &operand) const
 
 Fixed	Fixed::operator/(const Fixed &operand) const
 {
-	long tmp = this->value / operand.value;
-	tmp = tmp * (1 << fractional_bits);
+	long tmp = this->value * (1 << fractional_bits);
+	tmp = tmp / operand.value;
 	Fixed ret = Fixed();
 	ret.value = tmp;
 	return ret;
