@@ -96,15 +96,13 @@ Fixed	Fixed::operator-(const Fixed &operand) const
 
 Fixed	Fixed::operator*(const Fixed &operand) const
 {
-	Fixed ret = Fixed();
-	ret.value = this->value * operand.value;
+	Fixed ret = Fixed(this->toFloat() * operand.toFloat());
 	return ret;
 }
 
 Fixed	Fixed::operator/(const Fixed &operand) const
 {
-	Fixed ret = Fixed();
-	ret.value = this->value / operand.value;
+	Fixed ret = Fixed(this->toFloat() / operand.toFloat());
 	return ret;
 }
 
