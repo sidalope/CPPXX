@@ -18,21 +18,21 @@ Fixed::Fixed(const Fixed &fixed)
 	value = fixed.getRawBits();
 }
 
-void	Fixed::operator=(const Fixed &fixed)
+Fixed	&Fixed::operator=(const Fixed &fixed)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
 	this->value = fixed.getRawBits();
+	return *this;
 }
 
-int		Fixed::getRawBits( void ) const
+int		Fixed::getRawBits(void) const
 {
 	std::cout << "getRawBits member function called" << std::endl;
 	return ( value );
 }
 
-int		Fixed::setRawBits( int const raw )
+void	Fixed::setRawBits(int const raw)
 {
 	std::cout << "setRawBits member function called" << std::endl;
 	value = raw;
-	return ( value );
 }

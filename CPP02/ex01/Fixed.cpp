@@ -11,13 +11,13 @@ Fixed::Fixed()
 Fixed::Fixed(const int &num)
 {
 	std::cout << "Int constructor called" << std::endl;
-	value = num << fractional_bits;
+	value = num * (1 << fractional_bits);
 }
 
 Fixed::Fixed(const float &num)
 {
 	std::cout << "Float constructor called" << std::endl;
-	value = roundf(num * pow(2, fractional_bits));
+	value = roundf(num * (1 << fractional_bits));
 }
 
 Fixed::~Fixed()
@@ -28,13 +28,13 @@ Fixed::~Fixed()
 Fixed::Fixed(const Fixed &fixed)
 {
 	std::cout << "Copy constructor called" << std::endl;
-	this->value = fixed.getRawBits();
+	this->value = fixed.value;
 }
 
 Fixed	&Fixed::operator=(const Fixed &fixed)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
-	this->value = fixed.getRawBits();
+	this->value = fixed.value;
 	return (*this);
 }
 
@@ -52,7 +52,7 @@ void	Fixed::setRawBits(int const raw)
 
 float	Fixed::toFloat(void) const
 {
-	return (((float) value) / pow(2, fractional_bits));
+	return (((float) value) / (1 << fractional_bits));
 }
 
 int		Fixed::toInt(void) const
