@@ -27,6 +27,7 @@ int	main()
 	johnny.attack("bobby");
 	bobby.takeDamage(20);
 	bobby.takeDamage(20);
+	bobby.attack("johnny");
 	bobby.beRepaired(3);
 
 	std::cout << std::endl;

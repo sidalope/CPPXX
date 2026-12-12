@@ -1,5 +1,5 @@
-#include "ClapTrap.hpp"
 #include <iostream>
+#include "ClapTrap.hpp"
 
 ClapTrap::ClapTrap()
 	: name("John Doe"), hit_points(10), energy_points(10), attack_damage(0)
@@ -42,22 +42,36 @@ ClapTrap	&ClapTrap::operator=(const ClapTrap &ct)
 
 void	ClapTrap::attack(const std::string &target)
 {
-	std::cout <<  "Claptrap " << this->name << " attacked " << target\
-		<< " causing " << this->attack_damage << " points of damage."\
-		<< std::endl;
+	if (!this->hit_points)
+	{
+		std::cout << this->name << " is dead and cannot attack."<< std::endl;
+		return ;
+	}
+	if (!this->energy_points)
+	{
+		std::cout << this->name << " has no energy and cannot attack."<< std::endl;
+		return ;
+	}
+	else
+	{
+		this->energy_points -= 1;
+		std::cout <<  "Claptrap " << this->name << " attacked " << target
+			<< " causing " << this->attack_damage << " points of damage."
+			<< std::endl;
+	}
 }
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
 	if (!this->hit_points)
 	{
-		std::cout << "Claptrap " << this->name << " was already dead."\
+		std::cout << "Claptrap " << this->name << " was already dead."
 			<< std::endl;
 		return ;
 	}
 	else
 	{
-		std::cout << "Claptrap " << this->name << " took "<< amount\
+		std::cout << "Claptrap " << this->name << " took "<< amount
 			<< " points of damage." << std::endl;
 		if (amount >= this->hit_points)
 			this->hit_points = 0;
@@ -65,7 +79,7 @@ void	ClapTrap::takeDamage(unsigned int amount)
 			this->hit_points -= amount;
 		if (!this->hit_points)
 		{
-			std::cout << "Claptrap " << this->name << " has perished."\
+			std::cout << "Claptrap " << this->name << " has perished."
 				<< std::endl;
 		}
 	}
@@ -73,6 +87,17 @@ void	ClapTrap::takeDamage(unsigned int amount)
 
 void	ClapTrap::beRepaired(unsigned int amount)
 {
-	std::cout <<  "Claptrap " << this->name << " repaired " << amount\
-		<< " HP." << std::endl;
+	if (!this->energy_points)
+	{
+		std::cout << this->name << " has no energy and cannot attack."
+					<< std::endl;
+		return ;
+	}
+	else
+	{
+		this->energy_points -= 1;
+		std::cout <<  "Claptrap " << this->name << " was repaired by "
+					<< amount << " HP." << std::endl;
+		this->hit_points += amount;
+	}
 }

@@ -7,7 +7,6 @@ OBJ_DIR		:= .obj
 DEP_DIR		:= .deps
 
 SRCS		:= main.cpp ClapTrap.cpp
-
 OBJS		:= $(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 DEPS		:= $(SRCS:%.cpp=$(DEP_DIR)/%.d)
 
@@ -27,7 +26,7 @@ $(DEP_DIR):
 
 $(DEPS):
 
-include $(DEPS)
+-include $(DEPS)
 
 clean:
 	rm -rf $(OBJ_DIR)
