@@ -31,9 +31,7 @@ int main(void)
 	std::cout << "(a + b) " << a+b << std::endl;
 	std::cout << "(a - b) " << a-b << std::endl;
 	std::cout << "(a * b) " << a*b << std::endl;
-	c.setRawBits(876987697);
-	std::cout << "c: " << c << std::endl;
-	std::cout << "(c * c) " << c*c << std::endl;
+	std::cout << "(1000 * 1000) " << Fixed(1000) * Fixed(1000) << std::endl;
 	std::cout << "(a / b) " << a/b << std::endl << std::endl;
 	// std::cout << b / 0 << std::endl;
 
