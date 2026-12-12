@@ -4,10 +4,23 @@
 
 int	main()
 {
-	ClapTrap james;
-	ClapTrap johnny = ClapTrap("johnny");
+	ScavTrap james;
 	ScavTrap zohnny = ScavTrap("zohnny");
 	ScavTrap zobby = ScavTrap("zobby");
+
+	std::cout << std::endl;
+	ScavTrap twin(zobby);
+	std::cout << twin.getName() << std::endl;
+	std::cout << twin.getHp() << std::endl;
+	std::cout << twin.getEnergyP() << std::endl;
+	std::cout << twin.getAttackDamage() << std::endl;
+	for(int i=0; i <= 50; i++)
+	{
+		twin.attack("zobby");
+	}
+
+	std::cout << std::endl;
+	zobby = zobby;
 	
 	std::cout << std::endl;
 	zohnny.attack("johnny");
@@ -31,24 +44,6 @@ int	main()
 	zohnny.takeDamage(30);
 	zohnny.takeDamage(30);
 	zohnny.takeDamage(30);
-
-	// std::cout << std::endl;
-	// johnny.attack("bobby");
-	// bobby.takeDamage(20);
-	// bobby.takeDamage(20);
-	// bobby.beRepaired(3);
-	
-	// james = bobby;
-	// james.attack("johnny");
-	// james.takeDamage(0);
-	// james.beRepaired(3);
-
-	// std::cout << std::endl;
-	// johnny.attack("bobby");
-	// bobby.takeDamage(0);
-	// bobby.beRepaired(3);
-	
-
 
 	std::cout << std::endl;
 	return 0;
